@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Research Paper Novelty Assessment</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg-1: #f4f7f2;
+        --bg-2: #e2efe5;
+        --text: #182a1e;
+        --muted: #4b5f54;
+        --card: rgba(255, 255, 255, 0.85);
+        --line: rgba(24, 42, 30, 0.14);
+        --accent: #1f7a52;
+        --accent-2: #155b7a;
+        --danger: #b74b3d;
+        --shadow: 0 20px 60px rgba(28, 56, 37, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Manrope", sans-serif;
+        color: var(--text);
+        background: radial-gradient(1200px 800px at 10% 10%, #ffffff 0%, transparent 60%),
+          radial-gradient(1000px 600px at 90% 20%, #d7f1e2 0%, transparent 60%),
+          linear-gradient(135deg, var(--bg-1), var(--bg-2));
+        min-height: 100vh;
+      }
+
+      .layout {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 32px 20px 64px;
+      }
+
+      .hero {
+        margin-bottom: 24px;
+      }
+
+      h1 {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: clamp(1.8rem, 2.6vw, 2.6rem);
+        margin: 0;
+      }
+
+      .subtitle {
+        margin-top: 8px;
+        color: var(--muted);
+        max-width: 750px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        gap: 18px;
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(12px);
+      }
+
+      .form-card {
+        padding: 18px;
+      }
+
+      label {
+        display: block;
+        font-weight: 700;
+        margin-bottom: 8px;
+        margin-top: 14px;
+      }
+
+      textarea,
+      input {
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        background: #fff;
+        font: inherit;
+        color: var(--text);
+      }
+
+      textarea {
+        min-height: 220px;
+        resize: vertical;
+      }
+
+      .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .btn {
+        margin-top: 14px;
+        width: 100%;
+        border: none;
+        border-radius: 12px;
+        padding: 12px 16px;
+        font: inherit;
+        font-weight: 800;
+        color: #fff;
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        cursor: pointer;
+      }
+
+      .btn:disabled {
+        opacity: 0.7;
+        cursor: wait;
+      }
+
+      .status {
+        margin-top: 10px;
+        min-height: 22px;
+        color: var(--muted);
+      }
+
+      .error {
+        color: var(--danger);
+      }
+
+      .result-card {
+        padding: 20px;
+      }
+
+      .badge-wrap {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .badge {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 2rem;
+        font-weight: 700;
+        border-radius: 14px;
+        padding: 8px 14px;
+        color: #fff;
+      }
+
+      .low {
+        background: #9c5a40;
+      }
+
+      .mid {
+        background: #9f8a35;
+      }
+
+      .high {
+        background: #2f8b53;
+      }
+
+      .section-title {
+        margin-top: 18px;
+        margin-bottom: 8px;
+        font-weight: 800;
+      }
+
+      .bar {
+        display: grid;
+        grid-template-columns: 165px 1fr 56px;
+        gap: 10px;
+        align-items: center;
+        margin-bottom: 8px;
+      }
+
+      .track {
+        height: 12px;
+        background: #d7e2da;
+        border-radius: 999px;
+        overflow: hidden;
+      }
+
+      .fill {
+        height: 100%;
+        background: linear-gradient(90deg, #1f7a52, #3c9c70);
+      }
+
+      ul {
+        margin: 8px 0 0;
+        padding-left: 18px;
+      }
+
+      li {
+        margin-bottom: 6px;
+      }
+
+      .pill {
+        display: inline-block;
+        border-radius: 999px;
+        background: rgba(21, 91, 122, 0.1);
+        color: #154f6a;
+        padding: 6px 10px;
+        font-weight: 700;
+      }
+
+      .spinner {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        border: 2px solid rgba(0, 0, 0, 0.2);
+        border-top-color: var(--accent);
+        animation: spin 0.8s linear infinite;
+        display: inline-block;
+        vertical-align: middle;
+        margin-right: 6px;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @media (max-width: 930px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="layout">
+      <section class="hero">
+        <h1>Research Paper Novelty Assessment</h1>
+        <p class="subtitle">
+          Paste an abstract to estimate novelty, likely citation impact, nearest papers, and topic cluster assignment.
+          Use the 1K-paper setup first for fast end-to-end validation.
+        </p>
+      </section>
+
+      <section class="grid">
+        <article class="card form-card">
+          <label for="abstract">Abstract (minimum 100 characters)</label>
+          <textarea id="abstract" placeholder="Paste abstract text here..."></textarea>
+
+          <label for="title">Title (optional)</label>
+          <input id="title" type="text" placeholder="Paper title" />
+
+          <div class="row">
+            <div>
+              <label for="year">Year (optional)</label>
+              <input id="year" type="number" placeholder="2024" min="1900" max="2100" />
+            </div>
+            <div>
+              <label for="authorCount">Author count (optional)</label>
+              <input id="authorCount" type="number" placeholder="3" min="1" max="100" />
+            </div>
+          </div>
+
+          <button id="submitBtn" class="btn">Assess Novelty</button>
+          <div id="status" class="status"></div>
+        </article>
+
+        <article class="card result-card">
+          <div id="resultsEmpty">Run an assessment to see results.</div>
+          <div id="results" hidden>
+            <div class="badge-wrap">
+              <div id="noveltyBadge" class="badge">0.0</div>
+              <div>
+                <div class="section-title" style="margin: 0">Novelty Score</div>
+                <div id="noveltyLabel" class="pill">Pending</div>
+              </div>
+            </div>
+
+            <div class="section-title">Breakdown</div>
+            <div id="bars"></div>
+
+            <div class="section-title">Citation Prediction</div>
+            <div id="citations"></div>
+
+            <div class="section-title">Cluster</div>
+            <div id="cluster"></div>
+
+            <div class="section-title">Similar Papers</div>
+            <ul id="similarList"></ul>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <script>
+      const API_BASE = "http://localhost:8000";
+
+      const el = {
+        abstract: document.getElementById("abstract"),
+        title: document.getElementById("title"),
+        year: document.getElementById("year"),
+        authorCount: document.getElementById("authorCount"),
+        submitBtn: document.getElementById("submitBtn"),
+        status: document.getElementById("status"),
+        results: document.getElementById("results"),
+        resultsEmpty: document.getElementById("resultsEmpty"),
+        noveltyBadge: document.getElementById("noveltyBadge"),
+        noveltyLabel: document.getElementById("noveltyLabel"),
+        bars: document.getElementById("bars"),
+        citations: document.getElementById("citations"),
+        cluster: document.getElementById("cluster"),
+        similarList: document.getElementById("similarList"),
+      };
+
+      function noveltyBand(score) {
+        if (score < 30) return { label: "Low novelty", cls: "low" };
+        if (score <= 70) return { label: "Moderate novelty", cls: "mid" };
+        return { label: "High novelty", cls: "high" };
+      }
+
+      function makeAuthors(count) {
+        if (!count || count <= 0) return undefined;
+        return Array.from({ length: count }, (_, i) => `Author ${i + 1}`);
+      }
+
+      function setStatus(message, isError = false, loading = false) {
+        el.status.className = `status ${isError ? "error" : ""}`;
+        el.status.innerHTML = loading ? `<span class="spinner"></span>${message}` : message;
+      }
+
+      function renderBars(breakdown) {
+        const rows = [
+          ["Cluster distance", breakdown.cluster_distance_score],
+          ["LOF", breakdown.lof_score],
+          ["Rare terms", breakdown.rare_term_score],
+        ];
+
+        el.bars.innerHTML = rows
+          .map(([label, value]) => {
+            const pct = Math.max(0, Math.min(100, Number(value) * 100));
+            return `
+              <div class="bar">
+                <div>${label}</div>
+                <div class="track"><div class="fill" style="width:${pct.toFixed(1)}%"></div></div>
+                <div>${pct.toFixed(1)}%</div>
+              </div>`;
+          })
+          .join("");
+      }
+
+      function renderSimilar(similarPapers) {
+        if (!similarPapers || similarPapers.length === 0) {
+          el.similarList.innerHTML = "<li>No similar papers found.</li>";
+          return;
+        }
+
+        el.similarList.innerHTML = similarPapers
+          .map((p) => {
+            const link = `https://arxiv.org/abs/${encodeURIComponent(p.arxiv_id)}`;
+            return `<li><a href="${link}" target="_blank" rel="noopener noreferrer">${p.title || p.arxiv_id}</a> (sim: ${Number(p.similarity).toFixed(3)})</li>`;
+          })
+          .join("");
+      }
+
+      async function assess() {
+        const abstract = el.abstract.value.trim();
+        const title = el.title.value.trim();
+        const year = Number(el.year.value || 0);
+        const authorCount = Number(el.authorCount.value || 0);
+
+        if (abstract.length < 100) {
+          setStatus("Abstract must be at least 100 characters.", true);
+          return;
+        }
+
+        const payload = {
+          abstract,
+          ...(title ? { title } : {}),
+          ...(year ? { year } : {}),
+          ...(authorCount ? { authors: makeAuthors(authorCount) } : {}),
+        };
+
+        el.submitBtn.disabled = true;
+        setStatus("Assessing novelty and citation impact...", false, true);
+
+        try {
+          const response = await fetch(`${API_BASE}/assess`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+
+          if (!response.ok) {
+            let detail = `Request failed (${response.status})`;
+            try {
+              const err = await response.json();
+              detail = err.detail || detail;
+            } catch (_) {}
+            throw new Error(detail);
+          }
+
+          const data = await response.json();
+          const band = noveltyBand(data.novelty_score);
+
+          el.resultsEmpty.hidden = true;
+          el.results.hidden = false;
+
+          el.noveltyBadge.textContent = data.novelty_score.toFixed(1);
+          el.noveltyBadge.className = `badge ${band.cls}`;
+          el.noveltyLabel.textContent = band.label;
+
+          renderBars(data.novelty_breakdown);
+          el.citations.textContent = `${data.predicted_citations} citations (range ${data.confidence_interval[0]}-${data.confidence_interval[1]})`;
+          el.cluster.textContent = `Cluster ${data.cluster_id}: ${data.cluster_label}`;
+          renderSimilar(data.similar_papers);
+
+          setStatus("Assessment complete.");
+        } catch (error) {
+          setStatus(error.message || "Unable to assess paper right now.", true);
+        } finally {
+          el.submitBtn.disabled = false;
+        }
+      }
+
+      document.getElementById("submitBtn").addEventListener("click", assess);
+    </script>
+  </body>
+</html>

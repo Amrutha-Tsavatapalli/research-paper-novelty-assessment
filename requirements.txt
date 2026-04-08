@@ -1,0 +1,15 @@
+arxiv
+requests
+pandas
+numpy
+gensim==4.3.3
+scikit-learn
+xgboost
+spacy
+nltk
+fastapi
+uvicorn[standard]
+pydantic
+httpx
+pytest
+joblib
