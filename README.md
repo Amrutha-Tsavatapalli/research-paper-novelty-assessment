@@ -1,6 +1,15 @@
-# Research Paper Novelty Assessment System
+# 🔬 Research Paper Novelty Assessment System
 
-End-to-end ML system for research paper novelty scoring and citation impact prediction.
+[![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://python.org)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.100+-green.svg)](https://fastapi.tiangolo.com)
+[![Docker](https://img.shields.io/badge/Docker-Ready-blue.svg)](https://docker.com)
+
+**End-to-end ML system for research paper novelty scoring and citation impact prediction.**
+
+🎯 **Live Demo**: Assess any research paper's novelty in seconds!  
+📊 **Trained Models**: Doc2Vec + K-Means + LOF + XGBoost pipeline  
+🌐 **Web Interface**: Interactive dashboard with real-time scoring  
+🚀 **Production Ready**: Docker deployment with FastAPI backend
 
 ## What it does
 
